@@ -1,5 +1,5 @@
 name: "ShopGuard Storefront CI Gate"
-description: "Scan Shopify themes & staging URLs for March 2027 ScriptTag & LemonSqueezy sunsets, WCAG regressions, and GMC price/currency mismatches."
+description: "Scan Shopify themes and URLs for March 2027 ScriptTag and LemonSqueezy sunsets, WCAG, and GMC mismatches."
 author: "GodParticle72774"
 branding:
   icon: "shield"
