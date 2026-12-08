@@ -1,0 +1,91 @@
+name: "ShopGuard Storefront CI Gate"
+description: "Scan Shopify themes & staging URLs for March 2027 ScriptTag & LemonSqueezy sunsets, WCAG regressions, and GMC price/currency mismatches."
+author: "GodParticle72774"
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  path:
+    description: "Theme repository or HTML directory to scan."
+    required: false
+    default: "."
+  staging-urls:
+    description: "Optional comma or newline-separated staging URLs to fetch and audit."
+    required: false
+    default: ""
+  store-targets:
+    description: "Optional multi-store matrix list (>1 store requires Team/Org license)."
+    required: false
+    default: ""
+  baseline-path:
+    description: "Optional baseline directory or HTML file for WCAG regression detection."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Output SARIF v2.1.0 file path for GitHub Code Scanning."
+    required: false
+    default: "shopguard-results.sarif"
+  fail-on:
+    description: "Minimum severity to fail the PR check (critical, high, medium, none)."
+    required: false
+    default: "high"
+  matrix-mode:
+    description: "Set true when running multi-store agency matrix jobs (requires Team/Org license)."
+    required: false
+    default: "false"
+  polar-license-key:
+    description: "Polar.sh or offline Ed25519 Team/Org license key (optional for single-repo free tier)."
+    required: false
+    default: ""
+  polar-org-id:
+    description: "Polar.sh organization ID for online key validation."
+    required: false
+    default: "f4121c09-d927-4b20-a0cb-bf35d3f4c895"
+  ed25519-public-key:
+    description: "Optional custom Ed25519 public key (PEM or base64url) for offline verification."
+    required: false
+    default: ""
+
+outputs:
+  sarif-file:
+    description: "Path to the generated SARIF v2.1.0 report."
+    value: ${{ steps.run_gate.outputs.sarif-file }}
+  findings-count:
+    description: "Total findings detected."
+    value: ${{ steps.run_gate.outputs.findings-count }}
+  critical-count:
+    description: "Critical findings detected."
+    value: ${{ steps.run_gate.outputs.critical-count }}
+  license-tier:
+    description: "Active license tier (free, team, or org)."
+    value: ${{ steps.run_gate.outputs.license-tier }}
+  verdict:
+    description: "Gate verdict (PASS, FAIL, or GATED_LICENSE_REQUIRED)."
+    value: ${{ steps.run_gate.outputs.verdict }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install ShopGuard dependencies
+      shell: bash
+      run: python -m pip install --no-cache-dir -r "${{ github.action_path }}/requirements.txt"
+    - name: Run ShopGuard Storefront CI Gate
+      id: run_gate
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_STAGING_URLS: ${{ inputs.staging-urls }}
+        INPUT_STORE_TARGETS: ${{ inputs.store-targets }}
+        INPUT_BASELINE_PATH: ${{ inputs.baseline-path }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_MATRIX_MODE: ${{ inputs.matrix-mode }}
+        INPUT_POLAR_LICENSE_KEY: ${{ inputs.polar-license-key }}
+        INPUT_POLAR_ORG_ID: ${{ inputs.polar-org-id }}
+        INPUT_ED25519_PUBLIC_KEY: ${{ inputs.ed25519-public-key }}
+      run: python "${{ github.action_path }}/run_ci_gate.py"
