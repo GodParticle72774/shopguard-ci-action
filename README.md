@@ -37,7 +37,7 @@ jobs:
 
 - **Free Single-Repo Tier (`$0`):** Unlimited PR checks on a single Shopify theme repository or single staging URL — zero key required.
 - **Team (`$29/mo`) & Org (`$49/mo`) via Polar.sh Self-Serve:** Unlocks multi-store/agency matrices (`store-targets` > 1 or `matrix-mode: true`), validated either live against Polar.sh (`POST https://api.polar.sh/v1/customer-portal/license-keys/validate` with default `organization_id: f4121c09-d927-4b20-a0cb-bf35d3f4c895`) or 100% offline via signed `ZSS1` Ed25519 license tokens (`secrets.POLAR_LICENSE_KEY`).
-- **Upgrade Checkout:** [Get a Polar.sh License Key](https://buy.polar.sh/polar_cl_4fC4zvFVGLFVMlgcqOmHSdTWyv64nCDqsdhQN4TUrqQ)
+- **Upgrade Checkout:** [ShopGuard CI Team ($29/mo)](https://buy.polar.sh/polar_cl_2DyySWmQvYiNVvV6o360T5vN4phk43H6Ui6wY2ZWVCa) | [ShopGuard CI Org ($49/mo)](https://buy.polar.sh/polar_cl_bvDmKzeX4StvPgnLHBBUElquVmM2W5SbQUVIQ0XWbAi)
 
 ## License
 
